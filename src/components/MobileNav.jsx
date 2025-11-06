@@ -15,24 +15,24 @@ const MobileNav = () => {
   ]
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-surface border-t border-border md:hidden">
-      <div className="flex items-center justify-around py-2">
-        {navItems.map((item) => {
+    <nav className="fixed bottom-0 left-0 right-0 bg-surface border-t border-border md:hidden shadow-lg z-40 safe-area-inset-bottom">
+      <div className="flex items-center justify-around py-2 px-2">
+        {navItems.map((item, index) => {
           const Icon = item.icon
           const isActive = location.pathname === item.path
           
           return (
             <Link
-              key={item.path}
+              key={`${item.path}-${index}`}
               to={item.path}
-              className={`flex flex-col items-center py-2 px-3 rounded-lg transition-colors ${
+              className={`flex flex-col items-center py-2 px-3 rounded-lg transition-all touch-manipulation min-w-[60px] ${
                 isActive 
-                  ? 'text-primary bg-primary/10' 
-                  : 'text-text-muted hover:text-text-primary'
+                  ? 'text-primary bg-primary/10 scale-105' 
+                  : 'text-text-muted hover:text-text-primary active:scale-95'
               }`}
             >
-              <Icon className="w-5 h-5" />
-              <span className="text-xs mt-1">{item.label}</span>
+              <Icon className={`w-5 h-5 transition-transform ${isActive ? 'scale-110' : ''}`} />
+              <span className="text-xs mt-1 font-medium">{item.label}</span>
             </Link>
           )
         })}

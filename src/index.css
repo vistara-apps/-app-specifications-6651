@@ -16,18 +16,63 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold shadow-button hover:bg-primary-hover transition-all duration-150 ease-out hover:shadow-card-hover;
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold shadow-button hover:bg-primary-hover transition-all duration-200 ease-out hover:shadow-card-hover active:scale-95;
   }
   
   .btn-secondary {
-    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold bg-transparent hover:bg-surface-hover transition-all duration-150;
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold bg-transparent hover:bg-surface-hover transition-all duration-200 active:scale-95;
   }
   
   .card {
-    @apply bg-surface rounded-lg border shadow-card hover:shadow-card-hover transition-all duration-150;
+    @apply bg-surface rounded-lg border shadow-card hover:shadow-card-hover transition-all duration-200;
   }
   
   .input {
-    @apply w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .animate-fadeInUp {
+    animation: fadeInUp 0.5s ease-out;
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  /* Hide scrollbar but allow scrolling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Touch-friendly tap targets */
+  .touch-manipulation {
+    touch-action: manipulation;
   }
 }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Calendar, Tag, CheckCircle } from 'lucide-react'
 import { format, formatDistanceToNow } from 'date-fns'
 
-const ItemCard = ({ item }) => {
+const ItemCard = ({ item, index = 0 }) => {
   const daysUntilExpiry = Math.ceil((item.expiresAt - new Date()) / (1000 * 60 * 60 * 24))
   const isExpiringSoon = daysUntilExpiry <= 30
   const isClaimed = item.status === 'claimed'
@@ -20,35 +20,42 @@ const ItemCard = ({ item }) => {
   }
 
   return (
-    <Link to={`/item/${item.id}`} className="block">
-      <div className={`card p-0 overflow-hidden relative ${isClaimed ? 'opacity-75' : ''}`}>
+    <Link 
+      to={`/item/${item.id}`} 
+      className="block group"
+      style={{ 
+        animation: `fadeInUp 0.4s ease-out ${index * 0.05}s both` 
+      }}
+    >
+      <div className={`card p-0 overflow-hidden relative transform transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${isClaimed ? 'opacity-75' : ''}`}>
         {/* Status Badge */}
         {isClaimed && (
-          <div className="absolute top-2 right-2 z-10 bg-success text-white px-2 py-1 rounded-md text-xs font-medium flex items-center space-x-1">
+          <div className="absolute top-2 right-2 z-10 bg-success text-white px-2 py-1 rounded-md text-xs font-medium flex items-center space-x-1 shadow-md">
             <CheckCircle className="w-3 h-3" />
             <span>Claimed</span>
           </div>
         )}
 
         {isExpiringSoon && !isClaimed && (
-          <div className="absolute top-2 right-2 z-10 bg-warning text-white px-2 py-1 rounded-md text-xs font-medium animate-pulse-slow">
+          <div className="absolute top-2 right-2 z-10 bg-warning text-white px-2 py-1 rounded-md text-xs font-medium animate-pulse-slow shadow-md">
             {daysUntilExpiry} days left
           </div>
         )}
 
         {/* Image */}
-        <div className="aspect-[4/3] overflow-hidden">
+        <div className="aspect-[4/3] overflow-hidden bg-surface-hover">
           <img
             src={item.thumbnailUrl}
             alt={item.description}
-            className={`w-full h-full object-cover transition-transform duration-300 hover:scale-105 ${
+            loading="lazy"
+            className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 ${
               isClaimed ? 'grayscale' : ''
             }`}
           />
         </div>
 
         {/* Content */}
-        <div className="p-4 space-y-3">
+        <div className="p-3 sm:p-4 space-y-2 sm:space-y-3">
           {/* Category Badge */}
           <div className="flex items-center justify-between">
             <span className={`px-2 py-1 rounded-md text-xs font-medium ${getCategoryColor(item.category)}`}>
